@@ -2,7 +2,7 @@
 
 專為 Windows Android 模擬器（如 MuMu Player 12／雷電模擬器等）打造的 Pokémon GO **免安裝純功能獨立發行版**。透過背景 ADB 與模擬器通訊，**不搶佔滑鼠游標**，單一視窗即可同時管理多台執行個體自動捉寵與轉補給站。
 
-> **下載程式**：請前往右側或上方 [Releases](https://github.com/yucheng666737/pokemon-go-bot/releases/latest) 下載最新壓縮檔 **`PokemonGoBot_v1.0.3.zip`**。
+> **下載程式**：請前往右側或上方 [Releases](https://github.com/woodycheng987/pokemon-go-bot/releases/latest) 下載最新壓縮檔 **`PokemonGoBot_v1.0.3.zip`**。
 
 ---
 
@@ -33,7 +33,7 @@
 
 ## 快速開始
 
-1. 前往本專案 **[Releases (v1.0.3)](https://github.com/yucheng666737/pokemon-go-bot/releases/tag/v1.0.3)** 下載 `PokemonGoBot_v1.0.3.zip`。
+1. 前往本專案 **[Releases (v1.0.3)](https://github.com/woodycheng987/pokemon-go-bot/releases/tag/v1.0.3)** 下載 `PokemonGoBot_v1.0.3.zip`。
 2. 將壓縮檔 **完整解壓縮** 至任意純英文或中文資料夾（**請保留資料夾內所有檔案與 `models/`、`config/`、`adb/` 子目錄，勿單獨移出 `PokemonGoBot.exe`**）。
 3. 雙擊 **`PokemonGoBot.exe`** 啟動程式（若另一台電腦因舊顯卡／驅動相容問題無法開啟，請改雙擊 **`啟動(純CPU相容模式).bat`**）。
 4. 點擊 **「掃描並帶入裝置」**（會自動偵測執行中的 MuMu 多開並顯示模擬器名稱，同時略過重複別名；多台時請僅勾選要跑 Pokémon GO 的執行個體），或按 **「＋ 新增」** 直接在表格填入 ADB 位址（例如 `127.0.0.1:16544`）。上方 `adb.exe 路徑` 通常留空即可。
