@@ -97,5 +97,5 @@ flowchart TD
 
 | 檔案名稱 | 大小 | SHA-256 |
 |---|---:|---|
-| `PokemonGoBot_v1.0.5.zip` | `194.94 MB` | `df3671e51ffa6bce46a3300ffc58f351c67621d26f6178f4189e63b12c077059` |
+| `PokemonGoBot_v1.0.5.zip` | `194.94 MB` | `b22e5c70f535c8f3a7b5df16aaf561f62d7bacbd091dc72c494ce011834a2463` |
 | 內含加密模型 `models/model.dat` | `36.18 MB` | `99458d4083c97fcae0cf2236cd0b07dfe68119b6f2268ffb30c430c79bdd6d28` |
