@@ -1,56 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="495" viewBox="0 0 960 495" role="img" aria-labelledby="title desc">
-  <title id="title">抓寶控制流程</title>
-  <desc id="desc">取得畫面後判斷頁面。地圖上有可用落點才點擊；捕捉頁符合擲球條件才擲球。轉場等待，之後重新取得畫面。</desc>
-  <rect width="960" height="495" rx="8" fill="#f7f9fc"/>
-  <g font-family="'Microsoft JhengHei','PingFang TC','Noto Sans CJK TC',sans-serif" text-anchor="middle">
-    <rect x="376" y="20" width="212" height="44" rx="3" stroke="#486580" stroke-width="2" fill="#ffffff"/>
-    <text x="482" y="48" font-size="17" font-weight="400" fill="#172c44">擷取 Android 畫面</text>
-    <polygon points="482,91 584,133 482,175 380,133" fill="#e6f4f2" stroke="#25706a" stroke-width="2"/>
-    <text x="482" y="139" font-size="17" font-weight="600" fill="#155953">目前的頁面？</text>
-    <rect x="64" y="196" width="248" height="46" rx="3" stroke="#486580" stroke-width="2" fill="#ffffff"/>
-    <text x="188" y="225" font-size="17" font-weight="400" fill="#172c44">偵測野怪與周圍障礙物</text>
-    <polygon points="188,273 293,319 188,365 83,319" fill="#e6f4f2" stroke="#25706a" stroke-width="2"/>
-    <text x="188" y="325" font-size="17" font-weight="600" fill="#155953">有可用落點？</text>
-    <polygon points="482,273 591,319 482,365 373,319" fill="#e6f4f2" stroke="#25706a" stroke-width="2"/>
-    <text x="482" y="325" font-size="17" font-weight="600" fill="#155953">可執行擲球？</text>
-    <rect x="83" y="390" width="210" height="44" rx="3" stroke="#486580" stroke-width="2" fill="#ffffff"/>
-    <text x="188" y="418" font-size="17" font-weight="400" fill="#172c44">點擊野怪並確認轉場</text>
-    <rect x="407" y="390" width="150" height="44" rx="3" stroke="#486580" stroke-width="2" fill="#ffffff"/>
-    <text x="482" y="418" font-size="17" font-weight="400" fill="#172c44">擲球</text>
-    <rect x="690" y="196" width="180" height="46" rx="3" stroke="#486580" stroke-width="2" fill="#ffffff"/>
-    <text x="780" y="225" font-size="17" font-weight="400" fill="#172c44">等待畫面穩定</text>
-    <polyline fill="none" stroke="#50677e" stroke-width="2" points="482,64 482,91"/>
-    <polygon fill="#50677e" points="482,91 486,82 478,82"/>
-    <polyline fill="none" stroke="#50677e" stroke-width="2" points="380,133 188,133 188,196"/>
-    <polygon fill="#50677e" points="188,196 192,187 184,187"/>
-    <polyline fill="none" stroke="#50677e" stroke-width="2" points="482,175 482,273"/>
-    <polygon fill="#50677e" points="482,273 486,264 478,264"/>
-    <polyline fill="none" stroke="#50677e" stroke-width="2" points="584,133 780,133 780,196"/>
-    <polygon fill="#50677e" points="780,196 784,187 776,187"/>
-    <text x="273" y="121" font-size="17" font-weight="400" fill="#172c44">地圖</text>
-    <text x="522" y="218" font-size="17" font-weight="400" fill="#172c44">捕捉頁</text>
-    <text x="691" y="121" font-size="17" font-weight="400" fill="#172c44">過場動畫</text>
-    <polyline fill="none" stroke="#50677e" stroke-width="2" points="188,242 188,273"/>
-    <polygon fill="#50677e" points="188,273 192,264 184,264"/>
-    <polyline fill="none" stroke="#50677e" stroke-width="2" points="188,365 188,390"/>
-    <polygon fill="#50677e" points="188,390 192,381 184,381"/>
-    <polyline fill="none" stroke="#50677e" stroke-width="2" points="482,365 482,390"/>
-    <polygon fill="#50677e" points="482,390 486,381 478,381"/>
-    <text x="208" y="383" font-size="15" font-weight="400" fill="#172c44">是</text>
-    <text x="502" y="383" font-size="15" font-weight="400" fill="#172c44">是</text>
-    <polyline fill="none" stroke="#50677e" stroke-width="2" points="83,319 38,319 38,467"/>
-    <polyline fill="none" stroke="#50677e" stroke-width="2" points="591,319 646,319 646,467"/>
-    <text x="59" y="307" font-size="15" font-weight="400" fill="#172c44">否</text>
-    <text x="617" y="307" font-size="15" font-weight="400" fill="#172c44">否</text>
-    <polyline fill="none" stroke="#50677e" stroke-width="2" points="188,434 188,467"/>
-    <polyline fill="none" stroke="#50677e" stroke-width="2" points="482,434 482,467"/>
-    <polyline fill="none" stroke="#50677e" stroke-width="2" points="780,242 780,467"/>
-    <polyline fill="none" stroke="#50677e" stroke-width="2" points="38,467 925,467 925,42 588,42"/>
-    <polygon fill="#50677e" points="588,42 597,46 597,38"/>
-    <circle cx="188" cy="467" r="3.7" fill="#50677e"/>
-    <circle cx="482" cy="467" r="3.7" fill="#50677e"/>
-    <circle cx="646" cy="467" r="3.7" fill="#50677e"/>
-    <circle cx="780" cy="467" r="3.7" fill="#50677e"/>
-    <text x="827" y="31" font-size="16" font-weight="400" fill="#172c44">下一幀</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="690" viewBox="0 0 1080 690" role="img" aria-labelledby="title desc">
+  <title id="title">基於畫面狀態的捕捉控制流程</title>
+  <desc id="desc">開始後先檢查停止條件。地圖、捕捉頁、捕捉動畫及其他頁面各依狀態處理，未知畫面等待重判。各路徑匯流後重新檢查停止條件。</desc>
+  <rect width="1080" height="690" fill="#f8fafc"/>
+  <g font-family="'Microsoft JhengHei','PingFang TC','Noto Sans CJK TC',sans-serif" font-size="17" text-anchor="middle" fill="#20344b">
+<rect x="373" y="12" width="114" height="40" rx="20" fill="#d8e5f4" stroke="#49627f" stroke-width="2"/>
+<text x="430" y="38">開始</text>
+<polygon points="430,83 550,125 430,167 310,125" fill="#eaf0fa" stroke="#466491" stroke-width="2"/>
+<text x="430" y="131">符合停止條件？</text>
+<rect x="87" y="105" width="126" height="40" rx="20" fill="#d8e5f4" stroke="#49627f" stroke-width="2"/>
+<text x="150" y="131">停止</text>
+<rect x="329" y="196" width="202" height="44" rx="3" fill="#ffffff" stroke="#49627f" stroke-width="2"/>
+<text x="430" y="224">擷取 Android 畫面</text>
+<polygon points="430,266 540,310 430,354 320,310" fill="#eaf0fa" stroke="#466491" stroke-width="2"/>
+<text x="430" y="316">目前的頁面？</text>
+<rect x="46" y="394" width="224" height="48" rx="3" fill="#ffffff" stroke="#49627f" stroke-width="2"/>
+<text x="158" y="424">偵測野怪與周圍障礙物</text>
+<polygon points="158,461 266,503 158,545 50,503" fill="#eaf0fa" stroke="#466491" stroke-width="2"/>
+<text x="158" y="509">有可用落點？</text>
+<polygon points="430,461 540,503 430,545 320,503" fill="#eaf0fa" stroke="#466491" stroke-width="2"/>
+<text x="430" y="509">可執行擲球？</text>
+<rect x="52" y="565" width="212" height="44" rx="3" fill="#ffffff" stroke="#49627f" stroke-width="2"/>
+<text x="158" y="593">點擊野怪並確認轉場</text>
+<rect x="361" y="565" width="138" height="44" rx="3" fill="#ffffff" stroke="#49627f" stroke-width="2"/>
+<text x="430" y="593">擲球</text>
+<rect x="584" y="394" width="174" height="48" rx="3" fill="#ffffff" stroke="#49627f" stroke-width="2"/>
+<text x="671" y="424">等待動畫結束</text>
+<rect x="795" y="386" width="210" height="64" rx="3" fill="#ffffff" stroke="#49627f" stroke-width="2"/>
+<text x="900" y="424"></text>
+<text x="900" y="412">已知頁面依類型處理</text>
+<text x="900" y="436">未知畫面等待重判</text>
+<polyline points="430,52 430,83" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="430,83 434,75 426,75" fill="#526b86"/>
+<polyline points="310,125 213,125" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="213,125 221,121 221,129" fill="#526b86"/>
+<text x="262" y="116">是</text>
+<polyline points="430,167 430,196" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="430,196 434,188 426,188" fill="#526b86"/>
+<text x="454" y="188">否</text>
+<polyline points="430,240 430,266" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="430,266 434,258 426,258" fill="#526b86"/>
+<polyline points="320,310 158,310 158,394" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="158,394 162,386 154,386" fill="#526b86"/>
+<text x="235" y="300">地圖</text>
+<polyline points="430,354 430,461" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="430,461 434,453 426,453" fill="#526b86"/>
+<text x="468" y="405">捕捉頁</text>
+<polyline points="540,310 671,310 671,394" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="671,394 675,386 667,386" fill="#526b86"/>
+<text x="616" y="335">捕捉動畫</text>
+<polyline points="485,288 900,288 900,386" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="900,386 904,378 896,378" fill="#526b86"/>
+<text x="811" y="278">其他／未知頁面</text>
+<polyline points="158,442 158,461" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="158,461 162,453 154,453" fill="#526b86"/>
+<polyline points="158,545 158,565" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="158,565 162,557 154,557" fill="#526b86"/>
+<text x="180" y="560">是</text>
+<polyline points="430,545 430,565" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="430,565 434,557 426,557" fill="#526b86"/>
+<text x="452" y="560">是</text>
+<polyline points="50,503 22,503 22,647" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="22,647 26,639 18,639" fill="#526b86"/>
+<text x="34" y="493">否</text>
+<polyline points="540,503 564,503 564,647" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="564,647 568,639 560,639" fill="#526b86"/>
+<text x="556" y="492">否</text>
+<polyline points="158,609 158,647" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="158,647 162,639 154,639" fill="#526b86"/>
+<polyline points="430,609 430,647" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="430,647 434,639 426,639" fill="#526b86"/>
+<polyline points="671,442 671,647" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="671,647 675,639 667,639" fill="#526b86"/>
+<polyline points="900,450 900,647" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="900,647 904,639 896,639" fill="#526b86"/>
+<polyline points="22,647 980,647" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="980,647 972,651 972,643" fill="#526b86"/>
+<polyline points="980,647 1048,647 1048,125 550,125" fill="none" stroke="#526b86" stroke-width="2"/>
+<polygon points="550,125 558,121 558,129" fill="#526b86"/>
+<text x="871" y="150">下一輪重新檢查</text>
+</g>
 </svg>
