@@ -6,7 +6,7 @@
 
 **平台與工具**　Windows · Python 3.12 · PySide6 · OpenCV · ONNX Runtime（DirectML／CPU）
 
-**公開內容**　系統設計、評測結果與 Windows 免安裝執行包。原始碼與訓練資料維持閉源。[下載 v1.0.5](https://github.com/woodycheng987/pokemon-go-bot/releases/tag/v1.0.5)
+**公開內容**　系統設計、評測結果與 Windows 免安裝執行包。原始碼與訓練資料維持閉源。[下載 v1.0.5](https://github.com/woodycheng987/pokemon-go-vision-automation/releases/tag/v1.0.5)
 
 ## 基於畫面狀態的捕捉控制流程
 
@@ -75,6 +75,6 @@ YOLO11s 在不同尺度的特徵圖上產生候選框，再篩除重複框。D-F
 
 ## 執行展示包
 
-解壓縮後執行 `PokemonGoBot.exe`；需要 CPU 相容模式時，使用隨附的啟動批次檔。詳細連線步驟見包內的 `使用說明.txt`。[v1.0.5 發布頁與下載](https://github.com/woodycheng987/pokemon-go-bot/releases/tag/v1.0.5)
+解壓縮後執行 `PokemonGoBot.exe`；需要 CPU 相容模式時，使用隨附的啟動批次檔。詳細連線步驟見包內的 `使用說明.txt`。[v1.0.5 發布頁與下載](https://github.com/woodycheng987/pokemon-go-vision-automation/releases/tag/v1.0.5)
 
 `PokemonGoBot_v1.0.5.zip` 的 SHA-256 為 `b22e5c70f535c8f3a7b5df16aaf561f62d7bacbd091dc72c494ce011834a2463`。
