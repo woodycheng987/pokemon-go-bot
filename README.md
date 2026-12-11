@@ -6,7 +6,7 @@
 
 **平台與工具**　Windows · Python 3.12 · PySide6 · OpenCV · ONNX Runtime（DirectML／CPU）
 
-**公開內容**　系統設計、評測結果與 Windows 免安裝執行包。原始碼與訓練資料維持閉源。[下載 v1.0.5](https://github.com/woodycheng987/pokemon-go-vision-automation/releases/tag/v1.0.5)
+**公開內容**　系統設計、評測結果與 Windows 免安裝執行包。原始碼與訓練資料維持閉源。[下載 v1.0.6](https://github.com/woodycheng987/pokemon-go-vision-automation/releases/tag/v1.0.6)
 
 ## 偵測結果示例
 
@@ -30,7 +30,7 @@
 
 ## 偵測模型比較
 
-YOLO11s v13 為基準模型，D-FINE-S v5 為發布版採用的模型。v13 與 v5 分別代表本專案在兩種架構上訓練的權重版本。
+YOLO11s v13 為基準模型，D-FINE-S v5 為早期雙機對調實測對照版，現行 **v1.0.6 發布版採用進一步升級的 D-FINE-S v6**（5 類紫站細分頭＋羽化去背合成訓練，推論折疊為 4 類 ONNX，並搭配同 Query 夥伴防護、跨幀靜態站體記憶、HUD 夥伴零空點預鎖與地圖對齊生命動態驗證）。
 
 | 模型 | 物件定位機制 |
 |---|---|
@@ -81,10 +81,11 @@ YOLO11s 在不同尺度的特徵圖上產生候選框，再篩除重複框。D-F
 ## 效能與測試
 
 - **畫面分類。** 多條分類規則共用同一幀的 HSV 轉換結果。逐一比對 502 組離線樣本後，修改前後的分類結果完全一致，CPU 單幀中位耗時由 8.98 ms 降至 3.43 ms。
-- **雙機交換。** 雙機交換時，一端的綠色按鈕可能是「確定」，另一端的卻是「下一步」。腳本在送出最後確認前重新檢查兩端頁面與停止狀態；測試也涵蓋初始化期間按停止，以及關窗時背景工作仍占用裝置的情境。
+- **跨幀防護與丟球自適應。** v1.0.6 新增 HUD 夥伴頭像零空點預鎖、地圖對齊生命動態驗證（`sub_conf = 0.24`，自動抵銷雨絲）與可一鍵開關的「丟球力度自適應 (開發中)」（依捕捉畫面估計近／中／遠距與防攻擊跳躍延後出手）。
+- **多組獨立內嵌自動交換。** v1.0.6 將自動交換改為內嵌分頁、多組配對完全獨立啟停與暫停，並加入搜尋欄強制視覺驗字、退出確認 vs 超級等級重置彈窗分離與星塵保護校正。全套自動化測試涵蓋 **139 項**回歸驗證。
 
 ## 執行展示包
 
-解壓縮後執行 `PokemonGoBot.exe`；需要 CPU 相容模式時，使用隨附的啟動批次檔。詳細連線步驟見包內的 `使用說明.txt`。[v1.0.5 發布頁與下載](https://github.com/woodycheng987/pokemon-go-vision-automation/releases/tag/v1.0.5)
+解壓縮後執行 `PokemonGoBot.exe`；需要 CPU 相容模式時，使用隨附的啟動批次檔。詳細連線步驟見包內的 `使用說明.txt`。[v1.0.6 發布頁與下載](https://github.com/woodycheng987/pokemon-go-vision-automation/releases/tag/v1.0.6)
 
-`PokemonGoBot_v1.0.5.zip` 的 SHA-256 為 `b22e5c70f535c8f3a7b5df16aaf561f62d7bacbd091dc72c494ce011834a2463`。
+`PokemonGoBot_v1.0.6.zip` 的 SHA-256 為 `231f94d1f71f18163f35299d6a583004611876cc7bc19d38783cf3ce4f041238`。
